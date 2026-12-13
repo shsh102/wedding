@@ -10,7 +10,51 @@
     <link rel="stylesheet" href="./styles.css" />
     <script src="./vendor/lucide.min.js" defer></script>
     <script src="./app.js" defer></script>
-  </head>
+  <style>.visual-choice,.onboarding-choice{position:relative;padding-right:16px}
+.visual-choice{grid-template-rows:100%}
+.visual-choice img{height:100%}
+.visual-choice [data-lucide=check],.onboarding-choice [data-lucide=check]{position:absolute;inset:50% 15px auto auto;grid-area:auto;transform:translateY(-50%);margin:0;width:24px;height:24px;pointer-events:none}
+@media(max-width:760px){.prototype-tools{position:relative;top:auto;right:auto;display:flex;justify-content:center;padding:5px;background:#f5f6f8}.phone-shell .prototype-tools{position:fixed;top:0;left:0;right:0}.phone-shell{margin-top:40px}.app-header{top:40px}}
+.phone-shell:not(.is-onboarding){padding-bottom:80px}
+.bottom-nav{height:80px;padding:14px 8px 24px;grid-template-columns:repeat(5,1fr)}
+.bottom-nav button{height:42px;font-size:11px;line-height:16px}
+.bottom-nav button svg{width:22px;height:22px}
+.home-intro{padding:16px 16px 24px;background:white}
+.welcome-row{min-height:82px;margin:0}
+.welcome-row h1{font-size:20px;line-height:28px;margin:4px 0 0}
+.taste-shortcuts{gap:8px;margin:20px 0 0}
+.taste-shortcuts button{height:67px;padding:12px 9px}
+.home-section{border:0;min-height:var(--section);padding-block:36px}
+.venue-discovery{--section:456px}.venue-discovery .home-heading{margin-bottom:12px}
+.venue-card{flex:0 0 min(286px,82vw)}
+.sdm-discovery{--section:436.28px}.insight-section{--section:358px}
+.style-gallery{--section:700px}.masonry-grid img,.masonry-grid article:nth-child(n) img{height:236px}
+.schedule-section{--section:687px}.reviews{--section:525px}
+#sdm-gallery{--section:672px}.learn{--section:422px}.trio{display:flex;gap:8px}
+.trio button{flex:1;min-width:0;font-size:14px}.trio img{width:100%;height:140px;object-fit:cover;border-radius:8px;margin-bottom:8px}
+.stories{--section:1765px}.story{display:grid;gap:14px}
+.story img{display:block;width:100%;height:160px;object-fit:cover;border-radius:8px;margin-bottom:8px}
+.story b{font-size:15px}.story p{color:#626871;font-size:13px;margin-top:3px}
+.stories article+article{margin-top:32px}
+.consultation-section{--section:458px}.more-styles{--section:420px}
+.more-styles .scroll-track{padding-top:0}
+.prototype-tools button[aria-current=page]{background:#116863}
+.d-day{margin-bottom:4px}
+.sdm-discovery .home-heading{margin-bottom:8px}
+.sdm-discovery .filter-chips{padding-bottom:8px}
+.sdm-discovery .sdm-image-row img{height:137px}
+.style-gallery .masonry-grid article:nth-child(n) img{height:231px}
+.phone-shell.is-onboarding .onboarding-flow{padding-bottom:54px}
+</style><script>window.addEventListener('DOMContentLoaded',()=>{
+const q=s=>document.querySelector(s);
+function main(){clearTimeout(splashTimer);clearTimeout(splashTransitionTimer);clearTimeout(onboardingEnterTimer);completeOnboarding();window.scrollTo(0,0)}
+q('[data-main]').onclick=main;
+q('[data-sdm]').onclick=()=>q('.bottom-nav [data-page-target=sdm]').click();
+document.querySelectorAll('[data-category]').forEach((b,i)=>b.onclick=()=>{q('[data-sdm]').click();document.querySelectorAll('.sdm-tabs button')[i+1]?.click()});
+function sync(){let name=shell.classList.contains('is-onboarding')?'open-onboarding':q('.home-page.is-active')?'main':q('.guide-page.is-active')?'open-guide':'';document.querySelectorAll('.prototype-tools button').forEach(b=>b.setAttribute('aria-current',name&&b.hasAttribute('data-'+name)?'page':'false'))}
+new MutationObserver(sync).observe(shell,{attributes:true,subtree:true,attributeFilter:['class']});sync();
+if(location.hash==='#main')main();
+});</script></head>
   <body>
     <main class="phone-shell is-onboarding">
       <section class="onboarding-flow" aria-label="온보딩">
@@ -147,7 +191,7 @@
       </section>
 
       <div class="prototype-tools" aria-label="프로토타입 작업 메뉴">
-        <button type="button" data-open-onboarding>온보딩</button>
+        <button type="button" data-open-onboarding>온보딩</button><button type="button" data-main>메인</button>
         <button type="button" data-open-guide>가이드</button>
       </div>
 
@@ -164,18 +208,18 @@
           <div class="welcome-row">
             <div>
               <b class="d-day">D-245</b>
-              <h1><span data-persona-name>현지</span>님, 오늘부터<br />행복한 웨딩을 함께 준비해요</h1>
+              <h1>반가워요!<br>행복한 웨딩 준비를 함께할게요</h1>
             </div>
             <button class="more-button" type="button" aria-label="내 취향 설정"><i data-lucide="more-vertical"></i></button>
           </div>
           <div class="taste-shortcuts" aria-label="내 취향 바로가기">
             <button type="button" data-target="venue-discovery"><b>웨딩홀</b><span><i data-lucide="sparkles"></i><span data-vibe-tag>밝은 홀</span> · <span data-space-tag>높은 층고</span></span></button>
-            <button type="button" data-target="studio"><b>스드메</b><span><i data-lucide="wand-sparkles"></i>화사한 인물 중심</span></button>
+            <button type="button" data-target="studio"><b>스드메</b><span><i data-lucide="wand-sparkles"></i>어울리는 컨셉 선택하기</span></button>
           </div>
         </section>
 
         <section class="home-section venue-discovery" id="venue-discovery">
-          <div class="home-heading"><h2><span data-hall-title>밝고 화사한 홀</span>을<br />살펴보세요</h2></div>
+          <div class="home-heading"><h2><span data-persona-name>현지</span>님이 선호하는<br><span data-hall-title>밝고 화사한 홀</span>을 준비했어요</h2></div>
           <div class="venue-track scroll-track" aria-label="추천 웨딩홀">
             <article class="venue-card">
               <div class="media venue-photo photo-hall"><span class="match-badge">취향 일치 92%</span><button class="heart" type="button" aria-label="찜하기"><i data-lucide="heart"></i></button></div>
@@ -261,16 +305,40 @@
           </div>
         </section>
 
-        <section class="home-section consultation-section">
-          <div class="home-heading"><h2>이번 주 방문 상담<br />예약 가능한 곳</h2><p><span data-budget>식대 8~10만원</span> 기준으로 바로 예약할 수 있어요.</p></div>
+        <section class="home-section style-gallery" id="sdm-gallery">
+          <div class="home-heading"><h2>사진으로 둘러보는<br>스드메 스타일</h2></div>
+          <div class="masonry-grid">
+            <article><img src="./assets/sdm_package_1.png" alt="스드메 스타일 1" /><button class="heart" type="button" aria-label="찜하기"><i data-lucide="heart"></i></button><span>자연광 촬영</span></article>
+            <article><img src="./assets/sdm_package_2.png" alt="스드메 스타일 2" /><button class="heart" type="button" aria-label="찜하기"><i data-lucide="heart"></i></button><span>실크 드레스</span></article>
+            <article><img src="./assets/sdm_package_3.png" alt="스드메 스타일 3" /><button class="heart" type="button" aria-label="찜하기"><i data-lucide="heart"></i></button><span>내추럴 메이크업</span></article>
+            <article><img src="./assets/sdm_package_4.png" alt="스드메 스타일 4" /><button class="heart" type="button" aria-label="찜하기"><i data-lucide="heart"></i></button><span>인물 중심 촬영</span></article>
+          </div>
+        </section><section class="home-section learn"><div class="home-heading"><h2>스드메 아직 어렵다면<br>취향부터 알아가요</h2><p>아직 정하지 못했어도 괜찮아요.<br>마음에 드는 스타일을 골라보세요.</p></div><div class="trio"><button data-category="0"><img src="./assets/sdm_package_1.png" alt="">스튜디오</button><button data-category="1"><img src="./assets/sdm_package_2.png" alt="">드레스</button><button data-category="2"><img src="./assets/sdm_package_3.png" alt="">메이크업</button></div><button class="route-cta" data-sdm>스드메 둘러보기</button></section><section class="home-section stories"><div class="home-heading"><h2>촬영 만족도 200%<br>프라베소 × 아베끄르땅 × 정샘물</h2><p>촬영부터 본식까지 구성과 예상가를 살펴보세요.</p></div><article class="sdm-home-card">
+              <div class="story"><div><img src="./assets/sdm_package_1.png" alt=""><b>스튜디오 · 프라베소</b><p>세미 촬영 · 액자와 원본 데이터 포함</p></div><div><img src="./assets/sdm_package_2.png" alt=""><b>드레스 · 아베끄르땅</b><p>본식 드레스 1벌 · 턱시도 1벌</p></div><div><img src="./assets/sdm_package_3.png" alt=""><b>메이크업 · 정샘물</b><p>촬영과 본식 신랑·신부 헤어 메이크업</p></div></div>
+              <div class="sdm-card-copy"><small>[촬영+본식] 화사한 인물 중심</small><h3>프라베소+아베끄르땅+정샘물</h3><button class="heart dark" type="button" aria-label="찜하기"><i data-lucide="heart"></i></button></div>
+              <div class="sdm-card-foot"><div><small>추가금 포함 예상가</small><strong><em>4%</em> 240만원</strong></div><button class="primary-button" type="button" data-toast="방문 상담 예약에서 가능한 시간을 선택할 수 있어요">상담 예약</button></div>
+            </article><article class="sdm-home-card">
+              <div class="story"><div><img src="./assets/sdm_package_4.png" alt=""><b>스튜디오 · 아우라</b><p>세미 촬영 · 액자와 원본 데이터 포함</p></div><div><img src="./assets/sdm_package_5.png" alt=""><b>드레스 · 조슈아벨</b><p>본식 드레스 1벌 · 턱시도 1벌</p></div><div><img src="./assets/sdm_package_6.png" alt=""><b>메이크업 · 르블랑담</b><p>촬영과 본식 신랑·신부 헤어 메이크업</p></div></div>
+              <div class="sdm-card-copy"><small>[촬영+본식] 깨끗하고 우아한</small><h3>아우라+조슈아벨+르블랑담</h3><button class="heart dark" type="button" aria-label="찜하기"><i data-lucide="heart"></i></button></div>
+              <div class="sdm-card-foot"><div><small>추가금 포함 예상가</small><strong><em>7%</em> 265만원</strong></div><button class="primary-button" type="button" data-toast="방문 상담 예약에서 가능한 시간을 선택할 수 있어요">상담 예약</button></div>
+            </article></section><section class="home-section consultation-section">
+          <div class="home-heading"><h2>이번 주 상담 예약 가능한 곳</h2><p><span data-budget>식대 8~10만원</span> 기준으로 바로 예약할 수 있어요.</p></div>
           <div class="consultation-list">
             <article><img src="./assets/raw_image_4.png" alt="더채플앳대치" /><div><small>취향 일치 92%</small><h3>더채플앳대치</h3><p>토 11:00 · 14:30 외</p><strong>식대 106,700원</strong></div><button type="button" data-toast="희망 시간 3개를 선택해 업체에 요청합니다">시간 선택</button></article>
             <article><img src="./assets/raw_image_6.png" alt="아펠가모 선릉" /><div><small>취향 일치 88%</small><h3>아펠가모 선릉</h3><p>일 13:00 · 16:00 외</p><strong>식대 98,000원</strong></div><button type="button" data-toast="희망 시간 3개를 선택해 업체에 요청합니다">시간 선택</button></article>
           </div>
         </section>
 
-        <footer class="footer"><p>고객센터 · 입점문의 · 이용약관</p><small>© WEDDING. All rights reserved.</small></footer>
-      </div>
+        
+      <section class="home-section more-styles"><div class="home-heading"><h2>스드메 조합 더 둘러보기</h2><p>다른 분위기의 패키지도 비교해 보세요.</p></div><div class="scroll-track"><article class="sdm-home-card">
+              <div class="sdm-image-row"><img src="./assets/sdm_package_4.png" alt="아우라 스튜디오" /><img src="./assets/sdm_package_5.png" alt="조슈아벨 드레스" /><img src="./assets/sdm_package_6.png" alt="르블랑담 메이크업" /></div>
+              <div class="sdm-card-copy"><small>[촬영+본식] 깨끗하고 우아한</small><h3>아우라+조슈아벨+르블랑담</h3><button class="heart dark" type="button" aria-label="찜하기"><i data-lucide="heart"></i></button></div>
+              <div class="sdm-card-foot"><div><small>추가금 포함 예상가</small><strong><em>7%</em> 265만원</strong></div><button class="primary-button" type="button" data-toast="방문 상담 예약에서 가능한 시간을 선택할 수 있어요">상담 예약</button></div>
+            </article><article class="sdm-home-card">
+              <div class="sdm-image-row"><img src="./assets/sdm_package_1.png" alt="프라베소 스튜디오" /><img src="./assets/sdm_package_2.png" alt="아베끄르땅 드레스" /><img src="./assets/sdm_package_3.png" alt="정샘물 메이크업" /></div>
+              <div class="sdm-card-copy"><small>[촬영+본식] 화사한 인물 중심</small><h3>프라베소+아베끄르땅+정샘물</h3><button class="heart dark" type="button" aria-label="찜하기"><i data-lucide="heart"></i></button></div>
+              <div class="sdm-card-foot"><div><small>추가금 포함 예상가</small><strong><em>4%</em> 240만원</strong></div><button class="primary-button" type="button" data-toast="방문 상담 예약에서 가능한 시간을 선택할 수 있어요">상담 예약</button></div>
+            </article></div></section></div>
 
       <div class="page-view sdm-page" data-page="sdm" aria-label="스드메 페이지">
         <div class="sdm-tabs" role="tablist" aria-label="스드메 카테고리">
